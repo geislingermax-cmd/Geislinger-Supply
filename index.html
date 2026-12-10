@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* ============ EDIT YOUR SETTINGS IN THE <script> BELOW (CONFIG) ============ */
+/* Edit your settings in the CONFIG section near the bottom of this file */
 :root{
   --chrome:#e4ebf5; --chrome2:#bcc8dc; --pink:#ff4fa8; --cyan:#12d8f5; --lime:#c4ff2e;
   --ink:#1c1446; --white:#fff; --r:22px;
@@ -67,6 +67,12 @@ section.shop h2{font-size:2rem;margin-bottom:1.5rem}
 .price{font-weight:700;font-size:1.2rem}
 .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:.5rem}
 
+.card .art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.stamp{position:absolute;bottom:.6rem;right:.6rem;background:var(--ink);color:var(--lime);border-radius:8px;padding:.15rem .6rem;font-size:.75rem;font-weight:700;transform:rotate(-4deg)}
+.card.sold .art{filter:grayscale(1);opacity:.6}
+.cond{font-size:.82rem;font-weight:500}
+.tabs{margin-bottom:.8rem}
+.blurb{margin-bottom:1.3rem;max-width:40rem}
 /* how it works */
 .how{max-width:1100px;margin:auto;padding:0 clamp(1rem,4vw,3rem) 3rem}
 .how ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;list-style:none;padding:0;counter-reset:s}
@@ -76,7 +82,7 @@ footer{background:var(--ink);color:#d6d0f5;text-align:center;padding:2rem 1rem;f
 footer button{background:none;border:none;color:#8f87c9;text-decoration:underline;font-size:.8rem;margin-top:.8rem}
 
 /* modal */
-.overlay{position:fixed;inset:0;background:rgba(28,20,70,.6);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:1rem;z-index:50}
+.overlay{position:fixed;inset:0;background:rgba(28,20,70,.6);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:1rem;z-index:70}
 .overlay.on{display:flex}
 .modal{background:linear-gradient(160deg,#fff,var(--chrome));border:3px solid var(--ink);border-radius:var(--r);box-shadow:8px 8px 0 var(--pink);width:min(560px,100%);max-height:92vh;overflow:auto;padding:1.4rem;animation:pop .22s ease-out}
 @keyframes pop{from{transform:scale(.94);opacity:0}}
@@ -85,7 +91,7 @@ footer button{background:none;border:none;color:#8f87c9;text-decoration:underlin
 .steps i{flex:1;height:8px;border-radius:9px;background:var(--chrome2);border:1.5px solid var(--ink)}
 .steps i.on{background:var(--pink)}
 label{display:block;font-weight:500;font-size:.9rem;margin:.7rem 0 .25rem}
-input[type=text],input[type=password],textarea,select{width:100%;padding:.6rem .8rem;border:2px solid var(--ink);border-radius:12px;font:inherit;background:var(--white)}
+input[type=text],input[type=password],input[type=date],textarea,select{width:100%;padding:.6rem .8rem;border:2px solid var(--ink);border-radius:12px;font:inherit;background:var(--white)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 .opts{display:flex;flex-wrap:wrap;gap:.5rem}
 .opt{background:var(--white);border:2px solid var(--ink);border-radius:99px;padding:.4rem 1rem;font-weight:500}
@@ -135,20 +141,22 @@ details.guide td,details.guide th{border:1.5px solid var(--ink);padding:.2rem .5
 <div class="ticker"><div id="tick"></div></div>
 
 <header>
-  <a class="logo display" href="#top">GEISLINGER SUPPLY</a>
+  <a class="logo display" href="#top" id="logo"></a>
   <nav><a href="#shop">Shop</a><a href="#how">How it works</a></nav>
 </header>
 
 <main id="top">
   <div class="hero">
-    <div class="sticker display"><span>baggy<br>szn</span></div>
-    <h1 class="display">Geislinger<br>Supply</h1>
-    <p>Baggy fits and weird little extras. Order here, pay with Venmo or cash, and grab it from me at school.</p>
+    <div class="sticker display"><span id="stickerText"></span></div>
+    <h1 class="display" id="heroTitle"></h1>
+    <p id="heroText"></p>
     <a class="btn" href="#shop">Shop the drop</a>
   </div>
 
   <section class="shop" id="shop">
-    <h2 class="display">Current drop</h2>
+    <h2 class="display" id="shopTitle"></h2>
+    <div class="tabs opts" id="tabs"></div>
+    <p class="blurb" id="blurb"></p>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -164,8 +172,8 @@ details.guide td,details.guide th{border:1.5px solid var(--ink);padding:.2rem .5
 </main>
 
 <footer>
-  <div class="display" style="font-size:1.2rem;color:#fff">GEISLINGER SUPPLY</div>
-  <p>Made for school hallways. Meetups happen on school days between 8:30 AM and 3:30 PM.</p>
+  <div class="display" style="font-size:1.2rem;color:#fff" id="footLogo"></div>
+  <p id="footText"></p>
   <button id="ceoLink">CEO login</button>
 </footer>
 
@@ -174,25 +182,87 @@ details.guide td,details.guide th{border:1.5px solid var(--ink);padding:.2rem .5
 <div id="toast" role="status"></div>
 
 <script>
-/* =========================== CONFIG – EDIT THIS =========================== */
+/* ==========================================================================
+   1) SETTINGS: passcode, Venmo, and how orders reach you
+   ========================================================================== */
 const CONFIG = {
   brand: "Geislinger Supply",
-  ceoPasscode: "Maxwell2012!",          // password for CEO mode (see note in README text I gave you)
-  venmoHandle: "@max_geislinger",        // shown to buyers who pick Venmo
-  contactEmail: "Geislingermax@Gmail.com",                  // optional: buyers get a "send my order" email button
-  formspreeUrl: "https://formspree.io/f/mqpbegpd",                  // optional: https://formspree.io/f/xxxxxxx  -> orders land in your inbox automatically
-  ticker: ["GEISLINGER", "VISIT MY PATREON FOR OTHER PRODUCTS AND APPS", "PICKUP AT SCHOOL", "VENMO OR CASH", "KEEP AN EYE OUT", "COMING SOON"],
-  slotMinutes: 30,                   // meetup slot length
-  daysAhead: 14                      // how many days ahead people can book
+  ceoPasscode: "change-me",     // password for CEO mode. CHANGE THIS.
+  venmoHandle: "@your-venmo",   // shown to buyers who pick Venmo
+  formspreeUrl: "",             // paste your Formspree link to get an email for every order (https://formspree.io/f/xxxxxxx)
+  contactEmail: "",             // optional: adds an "Email my order" button for buyers
+  ticker: ["NEW DROP LIVE", "BAGGY ONLY", "PICKUP AT SCHOOL", "VENMO OR CASH", "BACK SHOP: 1 OF 1 FLIPS", "NO SKINNY FITS"],
+  slotMinutes: 30,              // length of each meetup slot (30 = 8:30, 9:00, 9:30...)
+  daysAhead: 14                 // how many school days ahead people can book
 };
 
+/* ==========================================================================
+   2) LOOK AND WORDS: change colors and text here, nothing else needed
+   ========================================================================== */
+const THEME = {
+  pink:   "#ff4fa8",   // main buttons
+  cyan:   "#12d8f5",   // selected options
+  lime:   "#c4ff2e",   // highlights and tags
+  ink:    "#1c1446",   // text and outlines
+  chrome: "#e4ebf5"    // page background tint
+};
+const TEXT = {
+  logo:       "GEISLINGER SUPPLY",
+  heroTitle:  "Geislinger<br>Supply",
+  heroText:   "Baggy fits, weird little extras, and flipped one-offs. Order here, pay with Venmo or cash, and grab it from me at school.",
+  sticker:    "baggy<br>szn",
+  shopTitle:  "The shop",
+  footer:     "Made for school hallways. Meetups happen on school days between 8:30 AM and 3:30 PM."
+};
+
+/* ==========================================================================
+   3) CATEGORIES: the tabs above the products. "id" must match a product's category.
+   ========================================================================== */
+const CATEGORIES = [
+  {id:"clothing",    label:"Clothing",    blurb:"Baggy everything. Sizes run big on purpose."},
+  {id:"accessories", label:"Accessories", blurb:"Hats, stickers, and little extras."},
+  {id:"backshop",    label:"Back Shop",   blurb:"Stuff I flipped or restored. Every piece is one of one, so when it's gone it's gone."}
+];
+
+/* ==========================================================================
+   4) PRODUCTS: add a new item by copying one block (from { to },) and editing it.
+   --------------------------------------------------------------------------
+   id         unique, no spaces (like "blue-cargos")
+   category   clothing, accessories, or backshop (must match a category id above)
+   name, price, desc   what shoppers see
+   sizes      ["S","M","L"] or [] for items with no sizes
+   tag        small badge on the photo ("New", "Best seller") or ""
+   type       the placeholder drawing: pants, tee, hoodie, hat, stickers, flip
+   image      optional photo. Put the file in your repo (like "images/cargos.jpg")
+              and write "images/cargos.jpg". Leave "" to use the drawing.
+   bg         optional background gradient behind the item
+   oneOfOne   true = only 1 available, quantity locked to 1 (use for flips)
+   condition  optional, shown on the card (good for Back Shop)
+   soldOut    true = shows "Sold out" and blocks ordering
+   ========================================================================== */
 const PRODUCTS = [
-  {id:"cargo", name:"Chrome Baggy Cargos", price:48, type:"pants", sizes:["S","M","L","XL"], tag:"Best seller",
-   desc:"Super wide leg, low-rise, six pockets. Faded silver wash. Placeholder item.", bg:"linear-gradient(160deg,#d8f7ff,#9fd9ff)"},
-  {id:"tee", name:"Bubble Logo Boxy Tee", price:28, type:"tee", sizes:["S","M","L","XL"], tag:"New",
-   desc:"Heavy cotton, boxy and oversized with a puffy bubble print. Placeholder item.", bg:"linear-gradient(160deg,#ffd6ec,#ffa6d4)"},
-  {id:"stickers", name:"Holo Sticker Pack", price:6, type:"stickers", sizes:[], tag:"Extras",
-   desc:"Five holographic stickers for your laptop, locker, or water bottle. Placeholder item.", bg:"linear-gradient(160deg,#f1ffc2,#d4ff6a)"}
+  {id:"cargo", category:"clothing", name:"Chrome Baggy Cargos", price:48, sizes:["S","M","L","XL"], tag:"Best seller", type:"pants", image:"",
+   desc:"Super wide leg, low-rise, six pockets. Faded silver wash. (placeholder)", bg:"linear-gradient(160deg,#d8f7ff,#9fd9ff)"},
+
+  {id:"tee", category:"clothing", name:"Bubble Logo Boxy Tee", price:28, sizes:["S","M","L","XL"], tag:"New", type:"tee", image:"",
+   desc:"Heavy cotton, boxy and oversized with a puffy bubble print. (placeholder)", bg:"linear-gradient(160deg,#ffd6ec,#ffa6d4)"},
+
+  {id:"hoodie", category:"clothing", name:"Y2K Zip Hoodie", price:55, sizes:["M","L","XL"], tag:"", type:"hoodie", image:"",
+   desc:"Heavyweight zip-up with a drop shoulder and a long hem. (placeholder)", bg:"linear-gradient(160deg,#e6dcff,#bfa9ff)"},
+
+  {id:"stickers", category:"accessories", name:"Holo Sticker Pack", price:6, sizes:[], tag:"Extras", type:"stickers", image:"",
+   desc:"Five holographic stickers for your laptop, locker, or water bottle. (placeholder)", bg:"linear-gradient(160deg,#f1ffc2,#d4ff6a)"},
+
+  {id:"bucket", category:"accessories", name:"Chrome Bucket Hat", price:20, sizes:[], tag:"", type:"hat", image:"",
+   desc:"Wide-brim bucket hat with a metallic finish. One size. (placeholder)", bg:"linear-gradient(160deg,#d8f7ff,#bfeaff)"},
+
+  {id:"flip-jacket", category:"backshop", name:"Restored Vintage Windbreaker", price:35, sizes:["L"], tag:"Flipped", type:"flip", image:"",
+   oneOfOne:true, condition:"Restored, like new",
+   desc:"Thrifted, cleaned up, and fixed. Super baggy 90s fit. (placeholder)", bg:"linear-gradient(160deg,#fff3b8,#ffd86a)"},
+
+  {id:"flip-jeans", category:"backshop", name:"Flipped Baggy Jeans", price:40, sizes:["32"], tag:"Flipped", type:"flip", image:"",
+   oneOfOne:true, condition:"Gently used, hemmed",
+   desc:"Wide leg jeans I found, washed, and re-hemmed. (placeholder)", bg:"linear-gradient(160deg,#cfe3ff,#8fb8ff)", soldOut:false}
 ];
 
 /* ================================ HELPERS ================================ */
@@ -214,19 +284,41 @@ const setOrders = o => store("gs_orders", o);
 const art = {
   pants:`<svg viewBox="0 0 100 100"><path d="M28 10h44l8 84H56L50 40l-6 54H20z" fill="#e9f0fb" stroke="#1c1446" stroke-width="3" stroke-linejoin="round"/><path d="M28 10h44" stroke="#ff4fa8" stroke-width="6"/><rect x="30" y="42" width="10" height="12" fill="none" stroke="#1c1446" stroke-width="2"/><rect x="60" y="42" width="10" height="12" fill="none" stroke="#1c1446" stroke-width="2"/></svg>`,
   tee:`<svg viewBox="0 0 100 100"><path d="M34 12l-26 14 8 18 12-6v48h48V38l12 6 8-18-26-14c-3 8-9 11-16 11s-13-3-16-11z" fill="#fff" stroke="#1c1446" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="56" r="11" fill="#12d8f5" stroke="#1c1446" stroke-width="3"/><circle cx="46" cy="52" r="3" fill="#fff"/></svg>`,
-  stickers:`<svg viewBox="0 0 100 100"><circle cx="35" cy="38" r="20" fill="#ff4fa8" stroke="#1c1446" stroke-width="3"/><path d="M62 18l9 17 19 3-14 13 4 19-18-9-17 9 4-19-14-13 19-3z" fill="#c4ff2e" stroke="#1c1446" stroke-width="3" stroke-linejoin="round" transform="translate(0 20) scale(.85)"/><rect x="18" y="62" width="34" height="22" rx="11" fill="#12d8f5" stroke="#1c1446" stroke-width="3"/></svg>`
+  hoodie:`<svg viewBox="0 0 100 100"><path d="M36 10c4 8 24 8 28 0l26 16-6 20-10-4v52H26V42l-10 4-6-20z" fill="#fff" stroke="#1c1446" stroke-width="3" stroke-linejoin="round"/><path d="M36 10c0 16 28 16 28 0" fill="#ff4fa8" stroke="#1c1446" stroke-width="3"/><path d="M50 26v62" stroke="#1c1446" stroke-width="3"/></svg>`,
+  hat:`<svg viewBox="0 0 100 100"><path d="M26 58c0-24 10-36 24-36s24 12 24 36z" fill="#c4ff2e" stroke="#1c1446" stroke-width="3" stroke-linejoin="round"/><path d="M8 62c0-8 84-8 84 0 0 12-84 12-84 0z" fill="#12d8f5" stroke="#1c1446" stroke-width="3"/></svg>`,
+  stickers:`<svg viewBox="0 0 100 100"><circle cx="35" cy="38" r="20" fill="#ff4fa8" stroke="#1c1446" stroke-width="3"/><path d="M62 18l9 17 19 3-14 13 4 19-18-9-17 9 4-19-14-13 19-3z" fill="#c4ff2e" stroke="#1c1446" stroke-width="3" stroke-linejoin="round" transform="translate(0 20) scale(.85)"/><rect x="18" y="62" width="34" height="22" rx="11" fill="#12d8f5" stroke="#1c1446" stroke-width="3"/></svg>`,
+  flip:`<svg viewBox="0 0 100 100"><path d="M50 8l10 24 26 2-20 17 7 26-23-14-23 14 7-26-20-17 26-2z" fill="#c4ff2e" stroke="#1c1446" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="9" fill="#ff4fa8" stroke="#1c1446" stroke-width="3"/></svg>`
 };
+
+let cat = "all";
+function card(p){
+  return `<article class="card ${p.soldOut?"sold":""}">
+    <div class="art" style="background:${p.bg||"linear-gradient(160deg,#eee,#dde)"}">
+      ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">` : (art[p.type] || art.flip)}
+      ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}${p.oneOfOne ? `<span class="stamp">1 of 1</span>` : ""}
+    </div>
+    <h3>${esc(p.name)}</h3>
+    ${p.condition ? `<div class="cond">Condition: ${esc(p.condition)}</div>` : ""}
+    <p>${esc(p.desc)}</p>
+    <div class="row"><span class="price">${money(p.price)}</span>
+    ${p.soldOut ? `<button class="btn sm" disabled>Sold out</button>` : `<button class="btn sm" data-order="${esc(p.id)}">Place order</button>`}</div>
+  </article>`;
+}
 function renderShop(){
-  $("#grid").innerHTML = PRODUCTS.map(p => `
-    <article class="card">
-      <div class="art" style="background:${p.bg}"><span class="tag">${esc(p.tag)}</span>${art[p.type]}</div>
-      <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
-      <div class="row"><span class="price">${money(p.price)}</span>
-      <button class="btn sm" data-order="${p.id}">Place order</button></div>
-    </article>`).join("");
+  const root = document.documentElement.style;
+  Object.entries(THEME).forEach(([k,v]) => root.setProperty("--"+k, v));
+  document.title = CONFIG.brand;
+  $("#logo").textContent = TEXT.logo; $("#heroTitle").innerHTML = TEXT.heroTitle; $("#heroText").textContent = TEXT.heroText;
+  $("#stickerText").innerHTML = TEXT.sticker; $("#shopTitle").textContent = TEXT.shopTitle; $("#footText").textContent = TEXT.footer; $("#footLogo").textContent = TEXT.logo;
   $("#tick").innerHTML = [...CONFIG.ticker, ...CONFIG.ticker].map(t => ` ✦ ${esc(t)} `).join("");
+  $("#tabs").innerHTML = [{id:"all",label:"All"}, ...CATEGORIES].map(c => `<button class="opt ${cat===c.id?"sel":""}" data-cat="${esc(c.id)}">${esc(c.label)}</button>`).join("");
+  const c = CATEGORIES.find(x => x.id === cat);
+  $("#blurb").textContent = c ? c.blurb : "";
+  const items = PRODUCTS.filter(p => cat === "all" || p.category === cat);
+  $("#grid").innerHTML = items.length ? items.map(card).join("") : `<p class="muted">Nothing here yet. Check back soon.</p>`;
 }
 document.addEventListener("click", e => {
+  const t = e.target.closest("[data-cat]"); if (t){ cat = t.dataset.cat; return renderShop(); }
   const b = e.target.closest("[data-order]"); if (b) openOrder(b.dataset.order);
 });
 
@@ -271,13 +363,15 @@ function renderStep(){
       <div><label for="l">Last name</label><input type="text" id="l" value="${esc(draft.last)}" autocomplete="family-name"></div></div>
       ${p.sizes.length ? `<label>Size</label><div class="opts" id="sizes">${p.sizes.map(s=>`<button type="button" class="opt ${s===draft.size?"sel":""}" data-size="${s}">${s}</button>`).join("")}</div>
       <details class="guide"><summary>Size guide (baggy fit)</summary><table><tr><th></th><th>S</th><th>M</th><th>L</th><th>XL</th></tr><tr><td>Fit</td><td>Roomy</td><td>Baggy</td><td>Extra baggy</td><td>Very baggy</td></tr></table><p class="muted">Cut big on purpose. Size down if you want it less baggy. Edit this table with real measurements.</p></details>` : ""}
-      <label>Quantity</label><div class="qty"><button type="button" id="mn" aria-label="Less">−</button><b id="q">${draft.qty}</b><button type="button" id="pl" aria-label="More">+</button><span class="price" id="tot" style="margin-left:auto">${money(p.price*draft.qty)}</span></div>
+      ${p.oneOfOne ? `<label>Price</label><div class="qty"><span class="price" id="tot">${money(p.price)}</span><span class="muted">One of one. Only 1 available.</span></div>` :
+      `<label>Quantity</label><div class="qty"><button type="button" id="mn" aria-label="Less">−</button><b id="q">${draft.qty}</b><button type="button" id="pl" aria-label="More">+</button><span class="price" id="tot" style="margin-left:auto">${money(p.price*draft.qty)}</span></div>`}
       <div class="err" id="err"></div>
       <div class="actions"><button class="btn alt sm" id="cancel">Cancel</button><button class="btn sm" id="next">Next: payment</button></div>`;
     $("#cancel").onclick = closeModal;
-    const upd = () => { $("#q").textContent = draft.qty; $("#tot").textContent = money(p.price*draft.qty); };
-    $("#mn").onclick = () => { draft.qty = Math.max(1, draft.qty-1); upd(); };
-    $("#pl").onclick = () => { draft.qty = Math.min(10, draft.qty+1); upd(); };
+    const upd = () => { if ($("#q")) $("#q").textContent = draft.qty; $("#tot").textContent = money(p.price*draft.qty); };
+    if (p.oneOfOne) draft.qty = 1;
+    else { $("#mn").onclick = () => { draft.qty = Math.max(1, draft.qty-1); upd(); };
+           $("#pl").onclick = () => { draft.qty = Math.min(10, draft.qty+1); upd(); }; }
     const sz = $("#sizes"); if (sz) sz.onclick = e => { const b = e.target.closest("[data-size]"); if(!b) return; draft.size = b.dataset.size; sz.querySelectorAll(".opt").forEach(o=>o.classList.toggle("sel", o===b)); };
     $("#next").onclick = () => {
       draft.first = $("#f").value.trim(); draft.last = $("#l").value.trim();
@@ -341,7 +435,7 @@ function renderStep(){
 async function submitOrder(){
   const p = prod(), btn = $("#go"); btn.disabled = true; btn.textContent = "Sending...";
   const order = {id:"GS-"+Math.random().toString(36).slice(2,6).toUpperCase(), ts:Date.now(), first:draft.first, last:draft.last,
-    pid:p.id, pname:p.name, size:draft.size, qty:draft.qty, total:p.price*draft.qty, pay:draft.pay, date:draft.date, time:+draft.time, note:draft.note, status:"pending"};
+    pid:p.id, cat:p.category, pname:p.name, size:draft.size, qty:draft.qty, total:p.price*draft.qty, pay:draft.pay, date:draft.date, time:+draft.time, note:draft.note, status:"pending"};
   store("gs_me", {first:draft.first, last:draft.last});
   setOrders([...getOrders(), order]);
   let sent = false;
@@ -388,7 +482,7 @@ function renderCEO(){
   const earned = all.filter(o => o.status==="done").reduce((s,o)=>s+o.total,0);
   const groups = {}; list.forEach(o => (groups[o.date] = groups[o.date] || []).push(o));
   ceoIn.innerHTML = `
-    <div class="ceo-top"><h2 class="display" style="font-size:1.8rem">CEO dashboard</h2><div class="opts"><button class="btn alt sm" id="exp">Export CSV</button><button class="btn sm" id="out">Close</button></div></div>
+    <div class="ceo-top"><h2 class="display" style="font-size:1.8rem">CEO dashboard</h2><div class="opts"><button class="btn lime sm" id="man">+ Add order</button><button class="btn alt sm" id="exp">Export CSV</button><button class="btn sm" id="out">Close</button></div></div>
     <div class="stats"><div class="stat"><b>${live.length}</b>orders</div><div class="stat"><b>${all.filter(o=>o.status==="pending").length}</b>pending</div>
     <div class="stat"><b>${money(owed)}</b>to collect</div><div class="stat"><b>${money(earned)}</b>collected</div></div>
     <div class="sum" style="margin-bottom:1rem"><b>Add an order from a code</b><div style="margin-top:.4rem;gap:.5rem"><input type="text" id="imp" placeholder="Paste a customer's order code"><button class="btn lime sm" id="add" style="white-space:nowrap">Add order</button></div>
@@ -398,7 +492,7 @@ function renderCEO(){
     ${list.length ? Object.keys(groups).map(d => `<div class="day">${fmtDay(d)}</div>${groups[d].map(o => `
       <div class="ord ${o.status}"><div class="time">${fmtTime(o.time)}</div>
         <div><b>${esc(o.first)} ${esc(o.last)}</b> <span class="muted">${esc(o.id)}</span><br>${esc(o.pname)}${o.size?" ("+esc(o.size)+")":""} × ${o.qty} · <b>${money(o.total)}</b>
-        <span class="pill ${o.pay==="Venmo"?"v":"c"}">${esc(o.pay)}</span>${o.note?`<br><span class="muted">${esc(o.note)}</span>`:""}</div>
+        <span class="pill ${o.pay==="Venmo"?"v":"c"}">${esc(o.pay)}</span>${o.cat==="backshop"?` <span class="pill">Back Shop</span>`:""}${o.note?`<br><span class="muted">${esc(o.note)}</span>`:""}</div>
         <div class="opts"><select data-st="${esc(o.id)}" aria-label="Status">${["pending","ready","done","cancelled"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select>
         <button class="btn alt sm" data-del="${esc(o.id)}" aria-label="Delete order">✕</button></div></div>`).join("")}`).join("")
       : `<p class="muted" style="margin:2rem 0">No orders here yet. Share your link and they'll show up.</p>`}
@@ -411,7 +505,7 @@ function renderCEO(){
       setOrders([...getOrders(), {...o, status:o.status||"pending"}]); toast("Order added"); renderCEO();
     } catch(e){ toast("That code doesn't look right"); }
   };
-  $("#exp").onclick = exportCSV;
+  $("#exp").onclick = exportCSV; $("#man").onclick = manualOrder;
   const clr = $("#clr"); if (clr) clr.onclick = () => { if (confirm("Delete ALL orders on this device? This can't be undone.")){ setOrders([]); renderCEO(); } };
 }
 ceo.addEventListener("click", e => {
@@ -422,6 +516,26 @@ ceo.addEventListener("change", e => {
   const s = e.target.closest("[data-st]"); if (!s) return;
   setOrders(getOrders().map(o => o.id === s.dataset.st ? {...o, status:s.value} : o)); renderCEO();
 });
+function manualOrder(){
+  const times = []; for (let m = 8*60+30; m <= 15*60+30; m += CONFIG.slotMinutes) times.push(m);
+  modal.innerHTML = `<h3 class="display">Add an order</h3><p class="muted">For walk-up or DM orders you want on your dashboard.</p>
+    <div class="two"><div><label for="mf">First name</label><input type="text" id="mf"></div><div><label for="ml">Last name</label><input type="text" id="ml"></div></div>
+    <label for="mp">Item</label><select id="mp">${PRODUCTS.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${money(p.price)})</option>`).join("")}</select>
+    <div class="two"><div><label for="ms">Size</label><input type="text" id="ms" placeholder="M"></div><div><label for="mq">Quantity</label><input type="text" id="mq" value="1"></div></div>
+    <div class="two"><div><label for="my">Payment</label><select id="my"><option>Venmo</option><option>Cash</option></select></div><div><label for="md">Day</label><input type="date" id="md" value="${isoDay(new Date())}"></div></div>
+    <label for="mt">Time</label><select id="mt">${times.map(m => `<option value="${m}">${fmtTime(m)}</option>`).join("")}</select>
+    <div class="err" id="err"></div><div class="actions"><button class="btn alt sm" id="cancel">Cancel</button><button class="btn sm" id="save">Add order</button></div>`;
+  openModal(); $("#cancel").onclick = closeModal;
+  $("#save").onclick = () => {
+    const p = PRODUCTS.find(x => x.id === $("#mp").value), qty = Math.max(1, parseInt($("#mq").value) || 1);
+    const first = $("#mf").value.trim(), last = $("#ml").value.trim(), date = $("#md").value;
+    if (!first || !last) return err("Enter a first and last name.");
+    if (!date) return err("Pick a day.");
+    setOrders([...getOrders(), {id:"GS-"+Math.random().toString(36).slice(2,6).toUpperCase(), ts:Date.now(), first, last, pid:p.id, cat:p.category, pname:p.name,
+      size:$("#ms").value.trim(), qty, total:p.price*qty, pay:$("#my").value, date, time:+$("#mt").value, note:"", status:"pending"}]);
+    closeModal(); renderCEO(); toast("Order added");
+  };
+}
 function exportCSV(){
   const rows = [["ID","First","Last","Item","Size","Qty","Total","Payment","Date","Time","Status","Notes"],
     ...getOrders().map(o => [o.id,o.first,o.last,o.pname,o.size,o.qty,o.total,o.pay,o.date,fmtTime(o.time),o.status,o.note])];
