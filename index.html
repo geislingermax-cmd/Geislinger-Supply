@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geislinger Supply</title>
+<meta name="description" content="Y2K baggy fits and extras. Order online, pick up at school.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============ EDIT YOUR SETTINGS IN THE <script> BELOW (CONFIG) ============ */
+:root{
+  --chrome:#e4ebf5; --chrome2:#bcc8dc; --pink:#ff4fa8; --cyan:#12d8f5; --lime:#c4ff2e;
+  --ink:#1c1446; --white:#fff; --r:22px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Rubik,system-ui,sans-serif;color:var(--ink);line-height:1.5;
+  background:radial-gradient(circle at 15% 0,#fff 0,transparent 40%),radial-gradient(circle at 90% 30%,#d9f6ff 0,transparent 45%),linear-gradient(180deg,var(--chrome),#f6e8f5 70%,var(--chrome));
+  background-attachment:fixed;min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.display{font-family:'Bowlby One',Rubik,sans-serif;font-weight:400}
+
+/* ticker */
+.ticker{background:var(--ink);color:var(--lime);overflow:hidden;white-space:nowrap;font-weight:700;font-size:.85rem;padding:.45rem 0}
+.ticker div{display:inline-block;padding-left:100%;animation:tick 28s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+
+/* header */
+header{display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1rem,4vw,3rem);gap:1rem;flex-wrap:wrap}
+.logo{font-size:1.3rem;letter-spacing:.02em;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:.6rem}
+nav a,nav button{background:var(--white);border:2px solid var(--ink);border-radius:99px;padding:.35rem 1rem;text-decoration:none;color:var(--ink);font-weight:500;font-size:.9rem}
+nav a:hover,nav button:hover{background:var(--lime)}
+
+/* hero */
+.hero{padding:clamp(2rem,6vw,5rem) clamp(1rem,4vw,3rem) 3rem;max-width:1100px;margin:auto;position:relative}
+.hero h1{font-size:clamp(3.2rem,12vw,8.5rem);line-height:.88;text-transform:uppercase;
+  background:linear-gradient(180deg,#fff 0%,#9fb0cc 45%,#2a2358 50%,#c5d2e8 70%,#fff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:2px var(--ink);filter:drop-shadow(5px 5px 0 var(--pink))}
+.hero p{max-width:34rem;margin-top:1.5rem;font-size:1.15rem}
+.sticker{position:absolute;right:clamp(1rem,6vw,5rem);top:1rem;width:clamp(90px,16vw,150px);aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(from 20deg,var(--cyan),var(--pink),var(--lime),var(--cyan));border:3px solid var(--ink);
+  display:grid;place-items:center;text-align:center;font-size:.8rem;line-height:1.1;transform:rotate(12deg);box-shadow:4px 4px 0 var(--ink)}
+.sticker span{background:var(--white);border:2px solid var(--ink);border-radius:99px;padding:.3rem .6rem}
+.btn{display:inline-block;background:var(--pink);color:var(--white);border:3px solid var(--ink);border-radius:99px;padding:.7rem 1.6rem;font-weight:700;font-size:1rem;box-shadow:4px 4px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:var(--white);color:var(--ink)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.sm{padding:.35rem .9rem;font-size:.85rem;box-shadow:2px 2px 0 var(--ink)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.hero .btn{margin-top:1.5rem}
+
+/* products */
+section.shop{max-width:1100px;margin:auto;padding:2rem clamp(1rem,4vw,3rem) 4rem}
+section.shop h2{font-size:2rem;margin-bottom:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.6rem}
+.card{background:linear-gradient(160deg,#fff,var(--chrome));border:3px solid var(--ink);border-radius:var(--r);padding:1rem;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;gap:.6rem}
+.card .art{aspect-ratio:1;border-radius:calc(var(--r) - 8px);border:2px solid var(--ink);display:grid;place-items:center;position:relative;overflow:hidden}
+.card .art svg{width:72%;height:72%}
+.tag{position:absolute;top:.6rem;left:.6rem;background:var(--lime);border:2px solid var(--ink);border-radius:99px;padding:.1rem .7rem;font-size:.75rem;font-weight:700}
+.card h3{font-size:1.15rem}
+.card p{font-size:.92rem;opacity:.85}
+.price{font-weight:700;font-size:1.2rem}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:.5rem}
+
+/* how it works */
+.how{max-width:1100px;margin:auto;padding:0 clamp(1rem,4vw,3rem) 3rem}
+.how ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;list-style:none;padding:0;counter-reset:s}
+.how li{counter-increment:s;background:var(--white);border:2px solid var(--ink);border-radius:var(--r);padding:1rem}
+.how li::before{content:counter(s);font-family:'Bowlby One';display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--cyan);border:2px solid var(--ink);margin-bottom:.4rem}
+footer{background:var(--ink);color:#d6d0f5;text-align:center;padding:2rem 1rem;font-size:.9rem}
+footer button{background:none;border:none;color:#8f87c9;text-decoration:underline;font-size:.8rem;margin-top:.8rem}
+
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(28,20,70,.6);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:1rem;z-index:50}
+.overlay.on{display:flex}
+.modal{background:linear-gradient(160deg,#fff,var(--chrome));border:3px solid var(--ink);border-radius:var(--r);box-shadow:8px 8px 0 var(--pink);width:min(560px,100%);max-height:92vh;overflow:auto;padding:1.4rem;animation:pop .22s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.modal h3{font-size:1.5rem;margin-bottom:.2rem}
+.steps{display:flex;gap:.3rem;margin:.8rem 0 1.1rem}
+.steps i{flex:1;height:8px;border-radius:9px;background:var(--chrome2);border:1.5px solid var(--ink)}
+.steps i.on{background:var(--pink)}
+label{display:block;font-weight:500;font-size:.9rem;margin:.7rem 0 .25rem}
+input[type=text],input[type=password],textarea,select{width:100%;padding:.6rem .8rem;border:2px solid var(--ink);border-radius:12px;font:inherit;background:var(--white)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opt{background:var(--white);border:2px solid var(--ink);border-radius:99px;padding:.4rem 1rem;font-weight:500}
+.opt.sel{background:var(--cyan);box-shadow:2px 2px 0 var(--ink)}
+.opt:hover{background:var(--lime)}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.pay .opt{border-radius:var(--r);padding:1.1rem .5rem;text-align:center;font-size:1.05rem}
+.err{color:#c4003c;font-weight:500;font-size:.88rem;min-height:1.2rem;margin-top:.5rem}
+.actions{display:flex;justify-content:space-between;gap:.6rem;margin-top:1rem}
+.sum{background:var(--white);border:2px dashed var(--ink);border-radius:14px;padding:.8rem 1rem;font-size:.95rem}
+.sum div{display:flex;justify-content:space-between;gap:1rem}
+.code{font-family:ui-monospace,monospace;font-size:.7rem;word-break:break-all;background:var(--ink);color:var(--lime);padding:.6rem;border-radius:10px;max-height:5rem;overflow:auto}
+.qty{display:flex;align-items:center;gap:.6rem}
+.qty button{width:2.2rem;height:2.2rem;border-radius:50%;border:2px solid var(--ink);background:var(--white);font-weight:700}
+.muted{font-size:.85rem;opacity:.75}
+details.guide{margin-top:.5rem;font-size:.85rem}
+details.guide table{border-collapse:collapse;margin-top:.4rem;width:100%}
+details.guide td,details.guide th{border:1.5px solid var(--ink);padding:.2rem .5rem;text-align:center}
+
+/* toast */
+#toast{position:fixed;bottom:1.2rem;left:50%;transform:translate(-50%,200%);background:var(--ink);color:var(--lime);padding:.6rem 1.2rem;border-radius:99px;font-weight:500;z-index:99;transition:transform .25s}
+#toast.on{transform:translate(-50%,0)}
+
+/* CEO */
+#ceo{position:fixed;inset:0;background:var(--chrome);z-index:60;overflow:auto;display:none}
+#ceo.on{display:block}
+.ceo-in{max-width:1000px;margin:auto;padding:1.2rem clamp(1rem,3vw,2rem) 4rem}
+.ceo-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin-bottom:1rem}
+.stat{background:var(--white);border:2px solid var(--ink);border-radius:16px;padding:.7rem 1rem}
+.stat b{display:block;font-size:1.6rem;font-family:'Bowlby One'}
+.bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.bar input[type=text]{max-width:220px}
+.day{font-family:'Bowlby One';margin:1.2rem 0 .5rem;font-size:1.1rem}
+.ord{background:var(--white);border:2px solid var(--ink);border-radius:16px;padding:.8rem 1rem;margin-bottom:.6rem;display:grid;grid-template-columns:auto 1fr auto;gap:.3rem 1rem;align-items:center}
+.ord .time{font-weight:700;background:var(--lime);border:2px solid var(--ink);border-radius:10px;padding:.2rem .6rem;text-align:center}
+.ord.done{opacity:.55}.ord.cancelled{opacity:.4;text-decoration:line-through}
+.ord select{width:auto;padding:.3rem .5rem}
+.pill{display:inline-block;border:1.5px solid var(--ink);border-radius:99px;padding:0 .6rem;font-size:.78rem;font-weight:700}
+.pill.v{background:var(--cyan)}.pill.c{background:var(--lime)}
+@media(max-width:560px){.ord{grid-template-columns:1fr}.two{grid-template-columns:1fr}.sticker{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="ticker"><div id="tick"></div></div>
+
+<header>
+  <a class="logo display" href="#top">GEISLINGER SUPPLY</a>
+  <nav><a href="#shop">Shop</a><a href="#how">How it works</a></nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="sticker display"><span>baggy<br>szn</span></div>
+    <h1 class="display">Geislinger<br>Supply</h1>
+    <p>Baggy fits and weird little extras. Order here, pay with Venmo or cash, and grab it from me at school.</p>
+    <a class="btn" href="#shop">Shop the drop</a>
+  </div>
+
+  <section class="shop" id="shop">
+    <h2 class="display">Current drop</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="how" id="how">
+    <h2 class="display" style="font-size:2rem;margin-bottom:1rem">How it works</h2>
+    <ol>
+      <li><b>Pick your piece.</b><br>Hit Place order on anything you want.</li>
+      <li><b>Tell me who you are.</b><br>Name, size, and Venmo or cash.</li>
+      <li><b>Choose a meetup.</b><br>Any school day, 8:30 AM to 3:30 PM.</li>
+      <li><b>Grab it.</b><br>Show your order code and pay when we meet.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="display" style="font-size:1.2rem;color:#fff">GEISLINGER SUPPLY</div>
+  <p>Made for school hallways. Meetups happen on school days between 8:30 AM and 3:30 PM.</p>
+  <button id="ceoLink">CEO login</button>
+</footer>
+
+<div class="overlay" id="ov" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
+<div id="ceo"><div class="ceo-in" id="ceoIn"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+/* =========================== CONFIG – EDIT THIS =========================== */
+const CONFIG = {
+  brand: "Geislinger Supply",
+  ceoPasscode: "change-me",          // password for CEO mode (see note in README text I gave you)
+  venmoHandle: "@your-venmo",        // shown to buyers who pick Venmo
+  contactEmail: "",                  // optional: buyers get a "send my order" email button
+  formspreeUrl: "",                  // optional: https://formspree.io/f/xxxxxxx  -> orders land in your inbox automatically
+  ticker: ["NEW DROP LIVE", "BAGGY ONLY", "PICKUP AT SCHOOL", "VENMO OR CASH", "LIMITED RUN", "NO SKINNY FITS"],
+  slotMinutes: 30,                   // meetup slot length
+  daysAhead: 14                      // how many days ahead people can book
+};
+
+const PRODUCTS = [
+  {id:"cargo", name:"Chrome Baggy Cargos", price:48, type:"pants", sizes:["S","M","L","XL"], tag:"Best seller",
+   desc:"Super wide leg, low-rise, six pockets. Faded silver wash. Placeholder item.", bg:"linear-gradient(160deg,#d8f7ff,#9fd9ff)"},
+  {id:"tee", name:"Bubble Logo Boxy Tee", price:28, type:"tee", sizes:["S","M","L","XL"], tag:"New",
+   desc:"Heavy cotton, boxy and oversized with a puffy bubble print. Placeholder item.", bg:"linear-gradient(160deg,#ffd6ec,#ffa6d4)"},
+  {id:"stickers", name:"Holo Sticker Pack", price:6, type:"stickers", sizes:[], tag:"Extras",
+   desc:"Five holographic stickers for your laptop, locker, or water bottle. Placeholder item.", bg:"linear-gradient(160deg,#f1ffc2,#d4ff6a)"}
+];
+
+/* ================================ HELPERS ================================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = (k,v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch(e){ return null; } };
+const money = n => "$" + Number(n).toFixed(n % 1 ? 2 : 0);
+const pad = n => String(n).padStart(2,"0");
+const isoDay = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fmtTime = m => { const h = Math.floor(m/60), mm = m%60; return `${(h+11)%12+1}:${pad(mm)} ${h<12?"AM":"PM"}`; };
+const fmtDay = iso => new Date(iso+"T12:00:00").toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+const encode = o => btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const decode = s => JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
+let toastT; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("on"),2200); }
+const getOrders = () => store("gs_orders") || [];
+const setOrders = o => store("gs_orders", o);
+
+/* ================================ SHOP UI ================================ */
+const art = {
+  pants:`<svg viewBox="0 0 100 100"><path d="M28 10h44l8 84H56L50 40l-6 54H20z" fill="#e9f0fb" stroke="#1c1446" stroke-width="3" stroke-linejoin="round"/><path d="M28 10h44" stroke="#ff4fa8" stroke-width="6"/><rect x="30" y="42" width="10" height="12" fill="none" stroke="#1c1446" stroke-width="2"/><rect x="60" y="42" width="10" height="12" fill="none" stroke="#1c1446" stroke-width="2"/></svg>`,
+  tee:`<svg viewBox="0 0 100 100"><path d="M34 12l-26 14 8 18 12-6v48h48V38l12 6 8-18-26-14c-3 8-9 11-16 11s-13-3-16-11z" fill="#fff" stroke="#1c1446" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="56" r="11" fill="#12d8f5" stroke="#1c1446" stroke-width="3"/><circle cx="46" cy="52" r="3" fill="#fff"/></svg>`,
+  stickers:`<svg viewBox="0 0 100 100"><circle cx="35" cy="38" r="20" fill="#ff4fa8" stroke="#1c1446" stroke-width="3"/><path d="M62 18l9 17 19 3-14 13 4 19-18-9-17 9 4-19-14-13 19-3z" fill="#c4ff2e" stroke="#1c1446" stroke-width="3" stroke-linejoin="round" transform="translate(0 20) scale(.85)"/><rect x="18" y="62" width="34" height="22" rx="11" fill="#12d8f5" stroke="#1c1446" stroke-width="3"/></svg>`
+};
+function renderShop(){
+  $("#grid").innerHTML = PRODUCTS.map(p => `
+    <article class="card">
+      <div class="art" style="background:${p.bg}"><span class="tag">${esc(p.tag)}</span>${art[p.type]}</div>
+      <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+      <div class="row"><span class="price">${money(p.price)}</span>
+      <button class="btn sm" data-order="${p.id}">Place order</button></div>
+    </article>`).join("");
+  $("#tick").innerHTML = [...CONFIG.ticker, ...CONFIG.ticker].map(t => ` ✦ ${esc(t)} `).join("");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-order]"); if (b) openOrder(b.dataset.order);
+});
+
+/* ============================== ORDER FLOW ============================== */
+let draft = null, step = 1;
+const modal = $("#modal"), ov = $("#ov");
+function openModal(){ ov.classList.add("on"); }
+function closeModal(){ ov.classList.remove("on"); }
+ov.addEventListener("click", e => { if (e.target === ov) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal(); } });
+
+function openOrder(pid){
+  const p = PRODUCTS.find(x => x.id === pid), saved = store("gs_me") || {};
+  draft = {pid, pname:p.name, first:saved.first||"", last:saved.last||"", size:p.sizes[0]||"", qty:1, pay:"", date:"", time:"", note:""};
+  step = 1; renderStep(); openModal();
+}
+const prod = () => PRODUCTS.find(x => x.id === draft.pid);
+const stepBar = () => `<div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>`;
+const err = m => { const e = $("#err"); if (e) e.textContent = m; };
+
+function availableDays(){
+  const out = [], now = new Date(); const nowMin = now.getHours()*60+now.getMinutes();
+  for (let i=0; out.length < CONFIG.daysAhead && i < 40; i++){
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate()+i);
+    if (d.getDay()===0 || d.getDay()===6) continue;
+    if (i===0 && nowMin > 15*60+30) continue;
+    out.push(isoDay(d));
+  }
+  return out;
+}
+function slotsFor(iso){
+  const now = new Date(), today = isoDay(now) === iso, nowMin = now.getHours()*60+now.getMinutes(), s = [];
+  for (let m = 8*60+30; m <= 15*60+30; m += CONFIG.slotMinutes) if (!today || m > nowMin) s.push(m);
+  return s;
+}
+
+function renderStep(){
+  const p = prod();
+  if (step === 1){
+    modal.innerHTML = `<h3 class="display">${esc(p.name)}</h3><div class="muted">${money(p.price)} each</div>${stepBar()}
+      <div class="two"><div><label for="f">First name</label><input type="text" id="f" value="${esc(draft.first)}" autocomplete="given-name"></div>
+      <div><label for="l">Last name</label><input type="text" id="l" value="${esc(draft.last)}" autocomplete="family-name"></div></div>
+      ${p.sizes.length ? `<label>Size</label><div class="opts" id="sizes">${p.sizes.map(s=>`<button type="button" class="opt ${s===draft.size?"sel":""}" data-size="${s}">${s}</button>`).join("")}</div>
+      <details class="guide"><summary>Size guide (baggy fit)</summary><table><tr><th></th><th>S</th><th>M</th><th>L</th><th>XL</th></tr><tr><td>Fit</td><td>Roomy</td><td>Baggy</td><td>Extra baggy</td><td>Very baggy</td></tr></table><p class="muted">Cut big on purpose. Size down if you want it less baggy. Edit this table with real measurements.</p></details>` : ""}
+      <label>Quantity</label><div class="qty"><button type="button" id="mn" aria-label="Less">−</button><b id="q">${draft.qty}</b><button type="button" id="pl" aria-label="More">+</button><span class="price" id="tot" style="margin-left:auto">${money(p.price*draft.qty)}</span></div>
+      <div class="err" id="err"></div>
+      <div class="actions"><button class="btn alt sm" id="cancel">Cancel</button><button class="btn sm" id="next">Next: payment</button></div>`;
+    $("#cancel").onclick = closeModal;
+    const upd = () => { $("#q").textContent = draft.qty; $("#tot").textContent = money(p.price*draft.qty); };
+    $("#mn").onclick = () => { draft.qty = Math.max(1, draft.qty-1); upd(); };
+    $("#pl").onclick = () => { draft.qty = Math.min(10, draft.qty+1); upd(); };
+    const sz = $("#sizes"); if (sz) sz.onclick = e => { const b = e.target.closest("[data-size]"); if(!b) return; draft.size = b.dataset.size; sz.querySelectorAll(".opt").forEach(o=>o.classList.toggle("sel", o===b)); };
+    $("#next").onclick = () => {
+      draft.first = $("#f").value.trim(); draft.last = $("#l").value.trim();
+      if (!draft.first || !draft.last) return err("Enter your first and last name.");
+      step = 2; renderStep();
+    };
+  }
+  else if (step === 2){
+    modal.innerHTML = `<h3 class="display">How are you paying?</h3>${stepBar()}
+      <div class="pay"><button type="button" class="opt ${draft.pay==="Venmo"?"sel":""}" data-pay="Venmo">Venmo</button><button type="button" class="opt ${draft.pay==="Cash"?"sel":""}" data-pay="Cash">Cash</button></div>
+      <p class="muted" style="margin-top:.8rem">You pay when we meet. Nothing is charged online.</p>
+      <div class="err" id="err"></div>
+      <div class="actions"><button class="btn alt sm" id="back">Back</button><button class="btn sm" id="next">Next: meetup</button></div>`;
+    modal.querySelector(".pay").onclick = e => { const b = e.target.closest("[data-pay]"); if(!b) return; draft.pay = b.dataset.pay; modal.querySelectorAll(".pay .opt").forEach(o=>o.classList.toggle("sel", o===b)); err(""); };
+    $("#back").onclick = () => { step = 1; renderStep(); };
+    $("#next").onclick = () => { if (!draft.pay) return err("Pick Venmo or cash."); step = 3; renderStep(); };
+  }
+  else if (step === 3){
+    const days = availableDays();
+    if (draft.date && !days.includes(draft.date)) draft.date = "";
+    modal.innerHTML = `<h3 class="display">Pick a meetup</h3>${stepBar()}
+      <label>Day (school days only)</label><div class="opts" id="days">${days.map(d=>`<button type="button" class="opt ${d===draft.date?"sel":""}" data-d="${d}">${fmtDay(d)}</button>`).join("")}</div>
+      <label>Time (8:30 AM to 3:30 PM)</label><div class="opts" id="times"></div>
+      <label for="note">Where to meet or notes <span class="muted">(optional)</span></label><input type="text" id="note" maxlength="120" placeholder="Outside the gym, by my locker..." value="${esc(draft.note)}">
+      <div class="err" id="err"></div>
+      <div class="actions"><button class="btn alt sm" id="back">Back</button><button class="btn sm" id="next">Review order</button></div>`;
+    const drawTimes = () => {
+      const t = $("#times");
+      if (!draft.date){ t.innerHTML = `<span class="muted">Choose a day first.</span>`; return; }
+      const s = slotsFor(draft.date);
+      if (draft.time && !s.includes(+draft.time)) draft.time = "";
+      t.innerHTML = s.map(m=>`<button type="button" class="opt ${+draft.time===m?"sel":""}" data-t="${m}">${fmtTime(m)}</button>`).join("");
+    };
+    drawTimes();
+    $("#days").onclick = e => { const b = e.target.closest("[data-d]"); if(!b) return; draft.date = b.dataset.d; $("#days").querySelectorAll(".opt").forEach(o=>o.classList.toggle("sel", o===b)); drawTimes(); err(""); };
+    $("#times").onclick = e => { const b = e.target.closest("[data-t]"); if(!b) return; draft.time = b.dataset.t; $("#times").querySelectorAll(".opt").forEach(o=>o.classList.toggle("sel", o===b)); err(""); };
+    $("#back").onclick = () => { draft.note = $("#note").value.trim(); step = 2; renderStep(); };
+    $("#next").onclick = () => {
+      draft.note = $("#note").value.trim();
+      if (!draft.date) return err("Choose a day.");
+      if (!draft.time) return err("Choose a time.");
+      step = 4; renderStep();
+    };
+  }
+  else if (step === 4){
+    modal.innerHTML = `<h3 class="display">Check your order</h3>${stepBar()}
+      <div class="sum">
+        <div><span>${esc(p.name)}${draft.size?" ("+esc(draft.size)+")":""} × ${draft.qty}</span><b>${money(p.price*draft.qty)}</b></div>
+        <div><span>Name</span><span>${esc(draft.first)} ${esc(draft.last)}</span></div>
+        <div><span>Payment</span><span>${esc(draft.pay)}</span></div>
+        <div><span>Meetup</span><span>${fmtDay(draft.date)}, ${fmtTime(+draft.time)}</span></div>
+        ${draft.note?`<div><span>Notes</span><span>${esc(draft.note)}</span></div>`:""}
+      </div>
+      <div class="err" id="err"></div>
+      <div class="actions"><button class="btn alt sm" id="back">Back</button><button class="btn lime sm" id="go">Confirm order</button></div>`;
+    $("#back").onclick = () => { step = 3; renderStep(); };
+    $("#go").onclick = submitOrder;
+  }
+}
+
+async function submitOrder(){
+  const p = prod(), btn = $("#go"); btn.disabled = true; btn.textContent = "Sending...";
+  const order = {id:"GS-"+Math.random().toString(36).slice(2,6).toUpperCase(), ts:Date.now(), first:draft.first, last:draft.last,
+    pid:p.id, pname:p.name, size:draft.size, qty:draft.qty, total:p.price*draft.qty, pay:draft.pay, date:draft.date, time:+draft.time, note:draft.note, status:"pending"};
+  store("gs_me", {first:draft.first, last:draft.last});
+  setOrders([...getOrders(), order]);
+  let sent = false;
+  if (CONFIG.formspreeUrl){
+    try { const r = await fetch(CONFIG.formspreeUrl, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({subject:`New order ${order.id}: ${order.first} ${order.last}`, order_id:order.id, name:`${order.first} ${order.last}`, item:`${order.pname} ${order.size} x${order.qty}`,
+      total:order.total, payment:order.pay, meetup:`${fmtDay(order.date)} ${fmtTime(order.time)}`, notes:order.note, order_code:encode(order)})}); sent = r.ok; } catch(e){}
+  }
+  const code = encode(order);
+  const mail = CONFIG.contactEmail ? `mailto:${encodeURIComponent(CONFIG.contactEmail)}?subject=${encodeURIComponent("Order "+order.id)}&body=${encodeURIComponent("My order code:\n"+code)}` : "";
+  modal.innerHTML = `<h3 class="display">You're in, ${esc(order.first)}!</h3>
+    <p style="margin:.6rem 0"><b>Order ${order.id}</b>: ${esc(order.pname)}${order.size?" ("+esc(order.size)+")":""} × ${order.qty}, ${money(order.total)}.</p>
+    <div class="sum"><div><span>Meet</span><b>${fmtDay(order.date)}, ${fmtTime(order.time)}</b></div>
+    <div><span>Pay</span><b>${order.pay==="Venmo" ? "Venmo "+esc(CONFIG.venmoHandle)+" when we meet" : "Cash when we meet"}</b></div></div>
+    <p class="muted" style="margin:.8rem 0 .4rem">${sent ? "Your order was sent to me automatically." : "Send me this order code so I get your order (DM it, text it, or use the email button)."}</p>
+    <div class="code" id="code">${code}</div>
+    <div class="actions" style="flex-wrap:wrap"><button class="btn alt sm" id="copy">Copy order code</button>${mail?`<a class="btn alt sm" href="${mail}">Email my order</a>`:""}<button class="btn sm" id="done">Done</button></div>`;
+  $("#copy").onclick = () => { navigator.clipboard?.writeText(code).then(()=>toast("Order code copied"),()=>toast("Select the code and copy it")); };
+  $("#done").onclick = closeModal;
+}
+
+/* ============================== CEO MODE ============================== */
+const ceo = $("#ceo"), ceoIn = $("#ceoIn");
+let filter = "all", query = "";
+function ceoLogin(){
+  if (sessionStorage.getItem("gs_ceo") === "1") return openCEO();
+  modal.innerHTML = `<h3 class="display">CEO mode</h3><label for="pw">Passcode</label><input type="password" id="pw" autocomplete="current-password">
+    <div class="err" id="err"></div><div class="actions"><button class="btn alt sm" id="cancel">Cancel</button><button class="btn sm" id="in">Enter</button></div>`;
+  openModal(); $("#pw").focus();
+  const go = () => { if ($("#pw").value === CONFIG.ceoPasscode){ sessionStorage.setItem("gs_ceo","1"); closeModal(); openCEO(); } else err("Wrong passcode."); };
+  $("#in").onclick = go; $("#pw").onkeydown = e => { if (e.key==="Enter") go(); }; $("#cancel").onclick = closeModal;
+}
+$("#ceoLink").onclick = ceoLogin;
+if (location.hash === "#ceo") ceoLogin();
+
+function openCEO(){ ceo.classList.add("on"); document.body.style.overflow = "hidden"; renderCEO(); }
+function closeCEO(){ ceo.classList.remove("on"); document.body.style.overflow = ""; }
+
+function renderCEO(){
+  const all = getOrders(), live = all.filter(o => o.status !== "cancelled");
+  const list = all.filter(o => (filter==="all" || o.status===filter) && (`${o.first} ${o.last} ${o.id} ${o.pname}`).toLowerCase().includes(query.toLowerCase()))
+    .sort((a,b) => a.date.localeCompare(b.date) || a.time - b.time);
+  const owed = all.filter(o => o.status==="pending"||o.status==="ready").reduce((s,o)=>s+o.total,0);
+  const earned = all.filter(o => o.status==="done").reduce((s,o)=>s+o.total,0);
+  const groups = {}; list.forEach(o => (groups[o.date] = groups[o.date] || []).push(o));
+  ceoIn.innerHTML = `
+    <div class="ceo-top"><h2 class="display" style="font-size:1.8rem">CEO dashboard</h2><div class="opts"><button class="btn alt sm" id="exp">Export CSV</button><button class="btn sm" id="out">Close</button></div></div>
+    <div class="stats"><div class="stat"><b>${live.length}</b>orders</div><div class="stat"><b>${all.filter(o=>o.status==="pending").length}</b>pending</div>
+    <div class="stat"><b>${money(owed)}</b>to collect</div><div class="stat"><b>${money(earned)}</b>collected</div></div>
+    <div class="sum" style="margin-bottom:1rem"><b>Add an order from a code</b><div style="margin-top:.4rem;gap:.5rem"><input type="text" id="imp" placeholder="Paste a customer's order code"><button class="btn lime sm" id="add" style="white-space:nowrap">Add order</button></div>
+    <p class="muted" style="margin-top:.4rem">Orders placed on this device show up automatically. Orders from other phones arrive by code or your Formspree email.</p></div>
+    <div class="bar"><input type="text" id="q" placeholder="Search name, item, ID" value="${esc(query)}">
+      ${["all","pending","ready","done","cancelled"].map(s=>`<button class="opt ${filter===s?"sel":""}" data-f="${s}">${s}</button>`).join("")}</div>
+    ${list.length ? Object.keys(groups).map(d => `<div class="day">${fmtDay(d)}</div>${groups[d].map(o => `
+      <div class="ord ${o.status}"><div class="time">${fmtTime(o.time)}</div>
+        <div><b>${esc(o.first)} ${esc(o.last)}</b> <span class="muted">${esc(o.id)}</span><br>${esc(o.pname)}${o.size?" ("+esc(o.size)+")":""} × ${o.qty} · <b>${money(o.total)}</b>
+        <span class="pill ${o.pay==="Venmo"?"v":"c"}">${esc(o.pay)}</span>${o.note?`<br><span class="muted">${esc(o.note)}</span>`:""}</div>
+        <div class="opts"><select data-st="${esc(o.id)}" aria-label="Status">${["pending","ready","done","cancelled"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select>
+        <button class="btn alt sm" data-del="${esc(o.id)}" aria-label="Delete order">✕</button></div></div>`).join("")}`).join("")
+      : `<p class="muted" style="margin:2rem 0">No orders here yet. Share your link and they'll show up.</p>`}
+    ${all.length ? `<p style="margin-top:2rem"><button class="btn alt sm" id="clr">Delete all orders</button></p>` : ""}`;
+  $("#out").onclick = closeCEO;
+  $("#q").oninput = e => { query = e.target.value; const pos = e.target.selectionStart; renderCEO(); const q = $("#q"); q.focus(); q.setSelectionRange(pos,pos); };
+  $("#add").onclick = () => {
+    try { const o = decode($("#imp").value); if (!o.id || !o.first || !o.date) throw 0;
+      if (getOrders().some(x => x.id === o.id)) return toast("That order is already here");
+      setOrders([...getOrders(), {...o, status:o.status||"pending"}]); toast("Order added"); renderCEO();
+    } catch(e){ toast("That code doesn't look right"); }
+  };
+  $("#exp").onclick = exportCSV;
+  const clr = $("#clr"); if (clr) clr.onclick = () => { if (confirm("Delete ALL orders on this device? This can't be undone.")){ setOrders([]); renderCEO(); } };
+}
+ceo.addEventListener("click", e => {
+  const f = e.target.closest("[data-f]"); if (f){ filter = f.dataset.f; return renderCEO(); }
+  const d = e.target.closest("[data-del]"); if (d && confirm("Delete this order?")){ setOrders(getOrders().filter(o => o.id !== d.dataset.del)); renderCEO(); }
+});
+ceo.addEventListener("change", e => {
+  const s = e.target.closest("[data-st]"); if (!s) return;
+  setOrders(getOrders().map(o => o.id === s.dataset.st ? {...o, status:s.value} : o)); renderCEO();
+});
+function exportCSV(){
+  const rows = [["ID","First","Last","Item","Size","Qty","Total","Payment","Date","Time","Status","Notes"],
+    ...getOrders().map(o => [o.id,o.first,o.last,o.pname,o.size,o.qty,o.total,o.pay,o.date,fmtTime(o.time),o.status,o.note])];
+  const csv = rows.map(r => r.map(c => `"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download = "geislinger-orders.csv"; a.click();
+}
+
+renderShop();
+</script>
+</body>
+</html>
